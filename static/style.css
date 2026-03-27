@@ -52,16 +52,6 @@ button:hover {
     background: #141e30;
 }
 
-.example-buttons {
-    text-align: center;
-    margin-top: 15px;
-}
-
-.example-buttons button {
-    margin: 5px;
-    border-radius: 8px;
-}
-
 .result-box {
     margin-top: 30px;
     padding: 20px;
@@ -89,6 +79,55 @@ button:hover {
 .progress-fill {
     height: 20px;
     border-radius: 10px;
+}
+
+/* ================= TABLE ================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+}
+
+.threat-row {
+    background-color: #ffe6e6;
+}
+
+.safe-row {
+    background-color: #e6ffe6;
+}
+
+/* Clear History Button */
+
+.clear-history-btn {
+
+    background-color: #c0392b;
+    color: white;
+
+    padding: 10px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    margin-bottom: 10px;
+
+    cursor: pointer;
+}
+
+.clear-history-btn:hover {
+
+    background-color: #922b21;
 }
 
 .footer {

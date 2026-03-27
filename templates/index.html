@@ -5,13 +5,10 @@
 
 <title>AI Threat Detection System</title>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
 
 <script>
-
-function fillExample(text) {
-    document.getElementById("commentBox").value = text;
-}
 
 function clearText() {
     document.getElementById("commentBox").value = "";
@@ -31,8 +28,6 @@ function clearText() {
 Detect threatening messages using Machine Learning
 </p>
 
-<!-- ================= FORM ================= -->
-
 <form method="POST">
 
 <textarea
@@ -46,11 +41,6 @@ required></textarea>
 <button type="submit">
 🔍 Analyze Message
 </button>
-
-<button type="button" onclick="clearText()">
-🧹 Clear
-</button>
-
 </div>
 
 </form>
@@ -76,8 +66,6 @@ Confidence Level:
 
 </p>
 
-<!-- Progress Bar -->
-
 <div class="progress-bar">
 
 <div class="progress-fill"
@@ -99,13 +87,60 @@ Analyzed Message:
 
 {% endif %}
 
-<!-- ================= FOOTER ================= -->
+<!-- ================= HISTORY TABLE ================= -->
+
+{% if history %}
+
+<h3>📊 Prediction History</h3>
+
+<!-- Clear History Button -->
+
+<form method="POST">
+
+<button
+type="submit"
+name="clear_history"
+class="clear-history-btn">
+
+🗑 Clear History
+
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Message</th>
+<th>Prediction</th>
+<th>Confidence</th>
+</tr>
+
+{% for item in history %}
+
+<tr class="
+{% if 'Threat' in item.prediction %}
+threat-row
+{% else %}
+safe-row
+{% endif %}
+">
+
+<td>{{ item.comment }}</td>
+<td>{{ item.prediction }}</td>
+<td>{{ item.confidence }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
 
 <div class="footer">
 
-AI Model: TF-IDF + Logistic Regression  
-Built using Flask & Machine Learning  
-AI Detective Project | Cybersecurity & Threat Analysis
+AIDetective | Elegacy Systems
 
 </div>
 
