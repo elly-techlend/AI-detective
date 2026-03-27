@@ -1,110 +1,11 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+
 <title>AI Threat Detection System</title>
 
-<style>
-
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(to right, #141e30, #243b55);
-    margin: 0;
-}
-
-.container {
-    width: 80%;
-    max-width: 750px;
-    margin: 60px auto;
-    background: white;
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-h1 {
-    text-align: center;
-    color: #243b55;
-}
-
-.subtitle {
-    text-align: center;
-    color: #666;
-}
-
-form {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-}
-
-input[type=text] {
-    width: 70%;
-    padding: 14px;
-    border-radius: 8px 0 0 8px;
-    border: 2px solid #243b55;
-    font-size: 16px;
-}
-
-button {
-    padding: 14px 20px;
-    border: none;
-    background: #243b55;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-button:hover {
-    background: #141e30;
-}
-
-.example-buttons {
-    text-align: center;
-    margin-top: 15px;
-}
-
-.example-buttons button {
-    margin: 5px;
-    border-radius: 8px;
-}
-
-.result-box {
-    margin-top: 30px;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.safe {
-    background-color: #e6ffe6;
-    color: green;
-}
-
-.threat {
-    background-color: #ffe6e6;
-    color: red;
-}
-
-.progress-bar {
-    width: 100%;
-    background: #ddd;
-    border-radius: 10px;
-    margin-top: 10px;
-}
-
-.progress-fill {
-    height: 20px;
-    border-radius: 10px;
-}
-
-.footer {
-    margin-top: 40px;
-    text-align: center;
-    font-size: 14px;
-    color: #888;
-}
-
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 <script>
 
@@ -124,79 +25,88 @@ function clearText() {
 
 <div class="container">
 
-<h1>AI Detective</h1>
+<h1>🕵️ AI Detective</h1>
 
 <p class="subtitle">
 Detect threatening messages using Machine Learning
 </p>
 
+<!-- ================= FORM ================= -->
+
 <form method="POST">
 
-<input 
-type="text" 
+<textarea
 id="commentBox"
-name="comment" 
-placeholder="Enter a message to analyze..." 
-required>
+name="comment"
+placeholder="Enter a message to analyze..."
+required></textarea>
+
+<div class="button-group">
 
 <button type="submit">
-Analyze
+🔍 Analyze Message
 </button>
 
 <button type="button" onclick="clearText()">
-Clear
-</button>
-
-</form>
-
-<div class="example-buttons">
-
-<button onclick="fillExample('I will harm you tomorrow!')">
-Try Threat
-</button>
-
-<button onclick="fillExample('Have a nice day everyone!')">
-Try Safe
+🧹 Clear
 </button>
 
 </div>
 
+</form>
+
+<!-- ================= RESULTS ================= -->
+
 {% if prediction %}
 
-<div class="result-box {% if prediction=='Threat' %}threat{% else %}safe{% endif %}">
+<div class="result-box
+{% if 'Threat' in prediction %}
+threat
+{% else %}
+safe
+{% endif %}
+">
 
-<h2>Prediction: {{ prediction }}</h2>
+<h2>{{ prediction }}</h2>
 
-<p>
-Confidence Level: {{ confidence }}%
+<p class="confidence">
+
+Confidence Level:
+<strong>{{ confidence }}%</strong>
+
 </p>
+
+<!-- Progress Bar -->
 
 <div class="progress-bar">
 
 <div class="progress-fill"
-style="
-width: {{ confidence }}%;
-background-color:
-{% if prediction=='Threat' %}
-red
-{% else %}
-green
-{% endif %}
-;">
+style="width: {{ confidence }}%;">
 </div>
 
 </div>
 
-<p>
-Message: "{{ comment }}"
+<p class="message-text">
+
+Analyzed Message:
+<br>
+
+"{{ comment }}"
+
 </p>
 
 </div>
 
 {% endif %}
 
+<!-- ================= FOOTER ================= -->
+
 <div class="footer">
-AI Model: TF-IDF + Logistic Regression | Built for Law Enforcement Threat Detection by Physical Investigations Class
+
+AI Model: TF-IDF + Logistic Regression  
+Built using Flask & Machine Learning  
+AI Detective Project | Cybersecurity & Threat Analysis
+
 </div>
 
 </div>
